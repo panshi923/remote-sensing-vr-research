@@ -91,3 +91,11 @@ before this file was frozen.
 `B25_frozen.json` holds the SHA-256 of this file, of `b25_run.py` and of any helper library. The registered run
 refuses to start when any hash differs or when the external timestamp file is missing. The run happens once; a
 technical crash is documented and the run repeated unchanged.
+
+## 7. Addendum (2026-12-30, before the registered run)
+
+The first launch of `b25_run.py` crashed at import time (`NameError: name 'torch' is not defined`, line 149: the
+GPU path uses `torch.load` but the module never imported torch — the dry path did not need it). The fix adds
+`import torch` alongside the other imports; no registered quantity (rules, thresholds, splits, criteria) is touched.
+The crash is documented here per Section 6, and the corrected script is re-frozen: `B25_frozen.json` is updated with
+the new script hash before any analysis runs.

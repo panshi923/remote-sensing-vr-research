@@ -129,6 +129,7 @@ sys.path.insert(0, '/root/autodl-tmp/squid_smoke/EarthVQA-master')
 os.chdir('/root/autodl-tmp/squid_smoke/EarthVQA-master')
 os.environ.setdefault('HF_ENDPOINT', 'https://hf-mirror.com')
 os.environ.setdefault('HF_HUB_DISABLE_XET', '1')
+import torch
 import ever as er
 er.registry.register_all()
 import importlib.util
