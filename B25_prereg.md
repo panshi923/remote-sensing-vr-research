@@ -108,3 +108,12 @@ SFPN output channel by PROMPT POSITION instead of by class NAME — the SQuID pr
 order, so the script counted the wrong semantic class for most questions. The fix maps by name (exactly the smoke's
 mapping); no registered quantity is touched. This is the second documented technical crash per Section 6; the script
 is re-frozen and the run repeated.
+
+## 9. Addendum 3 (2026-12-30, third documented technical crash before any analysis)
+
+The second fix (Addendum 2) was incomplete: the keyword table mapped question nouns to SFPN class names, but the
+resolver required the mapped name to appear in the question's own vocabulary list, which uses the source dataset's
+names ('agricultural land', not 'agriculture'), so 88 of 178 questions were wrongly excluded and the remainder were
+scored against a miscalibrated threshold. The fix resolves the class NAME against the question's own vocabulary
+(exactly the smoke's mapping, b24_seg3) and then maps that name to the SFPN channel by name. No registered quantity
+is touched; this is the third documented technical crash per Section 6; the script is re-frozen and the run repeated.

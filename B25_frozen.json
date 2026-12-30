@@ -1,6 +1,6 @@
 {
- "prereg_sha256": "dfe335e1a18cd7de989caf59d785d4a1b50643bdf0907e7d2149f191a3dc60e5",
- "script_sha256": "6cf654252e1812a32fdb2ca59c358403cdbb63b5678ff18590bdbc0cb4fd9ce7",
- "frozen_local_time": "2026-12-30 08:03:00",
+ "prereg_sha256": "c603f492818f47f40e0eb5c0afaf9ab11c85d46c26582993bad1d56c08a89322",
+ "script_sha256": "5b160bf4aa167aca3ce54baf658fc6e8fcf7fbdc1d2c05b4db152c21bf1e8f33",
+ "frozen_local_time": "2026-12-30 08:33:17",
  "note": "local hashes only; the external timestamp is the upload of these files by the author (see B25_prereg.md)"
 }

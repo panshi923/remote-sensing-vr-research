@@ -38,16 +38,18 @@ if not DRY:
     assert os.path.exists(ts), 'B25_timestamp.txt is missing: the external timestamp must precede the run'
     print('frozen hashes + external timestamp verified')
 
-KW = {'agricultural': 'agriculture', 'water': 'water', 'building': 'building', 'barren': 'barren',
-      'tree': 'forest', 'road': 'road', 'urban': 'building', 'forest': 'forest'}
+KW = {'agricultural': 'agricultural land', 'water': 'water', 'building': 'building', 'barren': 'barren land',
+      'tree': 'forest', 'road': 'road', 'urban': 'building', 'forest': 'forest', 'vegetation': 'high vegetation'}
 ALPHA, CAL_N = 0.30, 60
 
 
 def keyword_class(question, prompt_names):
+    """the class NAME the question asks about, resolved against the question's own vocabulary (the prompt list);
+    None when no keyword matches (the question is excluded and counted separately)"""
     q = question.lower()
     for kw, lab in KW.items():
         if kw in q and lab in prompt_names:
-            return prompt_names.index(lab)
+            return lab
     return None
 
 
@@ -224,15 +226,14 @@ with torch.no_grad():
             full[y:y + TILE, x:x + TILE][m] = seg[m]
             cntm[y:y + TILE, x:x + TILE] += 1
         names = q['prompt'].split(', ')
-        ci = keyword_class(q['question'], names)
-        hit = CLASSES[ci] if ci is not None else None
-        # map the question's class NAME to the SFPN class index (by name, as the smoke did):
-        ci_sfpn = CLASSES.index(hit) if hit is not None else 0
+        hit = keyword_class(q['question'], names)
+        ci_sfpn = CLASSES.index(hit) if hit is not None and hit in CLASSES else 0
         sizes = cc_sizes(full == ci_sfpn)
         pred = sum(1 for z in sizes if z >= SMIN)
         lo, hi, ans = band(q)
         recs.append({'qid': q['qid'], 'question': q['question'], 'source': q['source'], 'tier': q['tier'],
-                     'pred': pred, 'lo': lo, 'hi': hi, 'answer': ans, 'mapped': ci is not None, 'sfpn_class': hit,
+                     'pred': pred, 'lo': lo, 'hi': hi, 'answer': ans, 'mapped': hit is not None and hit in CLASSES,
+                     'chosen_name': hit, 'sfpn_class': hit,
                      'feat': features(sizes, pred)})
         if n % 10 == 0:
             print('progress %d sec/q %.2f' % (n, (time.time() - t0) / n), flush=True)
