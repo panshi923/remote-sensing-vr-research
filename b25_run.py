@@ -38,18 +38,28 @@ if not DRY:
     assert os.path.exists(ts), 'B25_timestamp.txt is missing: the external timestamp must precede the run'
     print('frozen hashes + external timestamp verified')
 
-KW = {'agricultural': 'agricultural land', 'water': 'water', 'building': 'building', 'barren': 'barren land',
-      'tree': 'forest', 'road': 'road', 'urban': 'building', 'forest': 'forest', 'vegetation': 'high vegetation'}
+KW = {'agricultural': ['agricultural land', 'agriculture'], 'water': ['water'], 'building': ['building'],
+      'barren': ['barren land', 'barren'], 'tree': ['forest'], 'road': ['road'], 'urban': ['urban', 'building'],
+      'forest': ['forest'], 'vegetation': ['forest', 'high vegetation'], 'grass': None, 'orchard': None,
+      'impervious': None, 'gravel': None, 'vehicle': None, 'solar': None, 'developed': ['building'],
+      'rangeland': None}
+# prompt-vocabulary name -> SFPN channel name (the SFPN was trained on EarthVQA's 8 classes)
+PROMPT2SFPN = {'agricultural land': 'agriculture', 'agriculture': 'agriculture', 'water': 'water',
+               'building': 'building', 'barren land': 'barren', 'barren': 'barren', 'forest': 'forest',
+               'road': 'road', 'high vegetation': 'forest', 'urban': 'building', 'developed': 'building'}
 ALPHA, CAL_N = 0.30, 60
 
 
 def keyword_class(question, prompt_names):
-    """the class NAME the question asks about, resolved against the question's own vocabulary (the prompt list);
-    None when no keyword matches (the question is excluded and counted separately)"""
+    """the SFPN channel NAME the question asks about, resolved against the question's own vocabulary and then
+    translated to the SFPN class set; None when no keyword maps (the question is excluded and counted separately)"""
     q = question.lower()
-    for kw, lab in KW.items():
-        if kw in q and lab in prompt_names:
-            return lab
+    for kw, labs in KW.items():
+        if kw not in q:
+            continue
+        for lab in (labs if isinstance(labs, list) else [labs]):
+            if lab and lab in prompt_names:
+                return PROMPT2SFPN.get(lab)
     return None
 
 

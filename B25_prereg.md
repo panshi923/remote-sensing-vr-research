@@ -117,3 +117,12 @@ names ('agricultural land', not 'agriculture'), so 88 of 178 questions were wron
 scored against a miscalibrated threshold. The fix resolves the class NAME against the question's own vocabulary
 (exactly the smoke's mapping, b24_seg3) and then maps that name to the SFPN channel by name. No registered quantity
 is touched; this is the third documented technical crash per Section 6; the script is re-frozen and the run repeated.
+
+## 10. Addendum 4 (2026-12-30, fourth documented technical crash before any analysis)
+
+Addendum 3's fix resolved the vocabulary mismatch for the EarthVQA prompts but not for DeepGlobe's (its prompt uses
+'barren' and 'urban' directly) and mis-mapped 'high vegetation' — 95 of 178 questions were still excluded. The fix
+supports both source vocabularies and translates both to the SFPN channels; local validation on the stored smoke
+records: 160 of 178 questions resolve, and the accuracy of the (r=4, s=4000) counts on the resolved questions is
+49.4% over all 178 (consistent with the smoke's 46.6% on the 118 test questions). No registered quantity is touched;
+this is the fourth documented technical crash per Section 6; the script is re-frozen and the run repeated.
