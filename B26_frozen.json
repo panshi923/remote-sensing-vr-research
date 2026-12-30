@@ -1,6 +1,6 @@
 {
- "prereg_sha256": "7ec8671ce808c91342bdfed2f9cb54086a9b243751c0ffccee067c0965588ccb",
- "script_sha256": "91b4a8701c16a766c2b5c2eb4e9f613ff3736e72c757e5d09e9bf45d801d54db",
- "frozen_local_time": "2026-12-30 11:45:58",
+ "prereg_sha256": "909d3991b73a890b3fd44397bd651576f8964bb2dcab9a3d2796ff063a4b5d71",
+ "script_sha256": "eec967f1a7c0233e2ad58800e6c5f21ff1c7c2296747fe20f55901c829c31a2c",
+ "frozen_local_time": "2026-12-30 22:04:38",
  "note": "local hashes only; the external timestamp is the GitHub upload of these files by the author"
 }

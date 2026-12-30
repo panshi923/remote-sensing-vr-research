@@ -103,7 +103,7 @@ def main():
         xs, ys = [], []
         for r in items:
             im = Image.open(r['image_path']).convert('RGB').resize((SIZE, SIZE), Image.BICUBIC)
-            mk = Image.open(r['mask_path']).resize((SIZE, SIZE), Image.NEAREST)
+            mk = Image.open(r['mask_path']).convert('L').resize((SIZE, SIZE), Image.NEAREST)
             x = torch.from_numpy(np.asarray(im, np.float32) / 255.0).permute(2, 0, 1)
             x = (x - torch.tensor(MEAN)[None, :, None, None]) / torch.tensor(STD)[None, :, None, None]
             xs.append(x)

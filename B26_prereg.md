@@ -65,3 +65,9 @@ outcome independent of any tuning pass. No benchmark question output is computed
 training, not analysis); the registered EVALUATION after training is the part that requires the external timestamp
 and the frozen hashes of both this registration and the evaluation script (which will be written and frozen after
 the training, before its run — the same procedure as B25).
+
+## Addendum (2026-12-30, before training): mask loading fix
+
+The first training launch crashed at the first batch: some SQuID-Train reference masks are RGB PNGs, and the batch
+collation failed on mixed 2D/3D mask tensors. Fix: masks are converted to single-channel ('L') at load time. No
+registered quantity (data, recipe, splits, criteria) is touched. The training is relaunched after this documented fix.
