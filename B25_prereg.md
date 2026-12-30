@@ -99,3 +99,12 @@ GPU path uses `torch.load` but the module never imported torch — the dry path 
 `import torch` alongside the other imports; no registered quantity (rules, thresholds, splits, criteria) is touched.
 The crash is documented here per Section 6, and the corrected script is re-frozen: `B25_frozen.json` is updated with
 the new script hash before any analysis runs.
+
+## 8. Addendum 2 (2026-12-30, second documented technical crash before any analysis)
+
+The second launch produced an implausible result (test accuracy 0.156 where the smoke measured 0.466 on the same
+questions). Root cause, verified against the smoke's stored records: `b25_run.py` mapped the question's class to the
+SFPN output channel by PROMPT POSITION instead of by class NAME — the SQuID prompt order is not the EarthVQA class
+order, so the script counted the wrong semantic class for most questions. The fix maps by name (exactly the smoke's
+mapping); no registered quantity is touched. This is the second documented technical crash per Section 6; the script
+is re-frozen and the run repeated.

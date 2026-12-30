@@ -226,11 +226,13 @@ with torch.no_grad():
         names = q['prompt'].split(', ')
         ci = keyword_class(q['question'], names)
         hit = CLASSES[ci] if ci is not None else None
-        sizes = cc_sizes(full == (ci if ci is not None else 0))
+        # map the question's class NAME to the SFPN class index (by name, as the smoke did):
+        ci_sfpn = CLASSES.index(hit) if hit is not None else 0
+        sizes = cc_sizes(full == ci_sfpn)
         pred = sum(1 for z in sizes if z >= SMIN)
         lo, hi, ans = band(q)
         recs.append({'qid': q['qid'], 'question': q['question'], 'source': q['source'], 'tier': q['tier'],
-                     'pred': pred, 'lo': lo, 'hi': hi, 'answer': ans, 'mapped': ci is not None,
+                     'pred': pred, 'lo': lo, 'hi': hi, 'answer': ans, 'mapped': ci is not None, 'sfpn_class': hit,
                      'feat': features(sizes, pred)})
         if n % 10 == 0:
             print('progress %d sec/q %.2f' % (n, (time.time() - t0) / n), flush=True)
